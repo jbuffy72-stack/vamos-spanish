@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¡Vamos! Spanish</title>
+<style>
+:root{--navy:#17345b;--blue:#2e69a3;--sky:#eaf3fb;--gold:#f2bd4b;--ink:#1d2938;--muted:#64748b;--paper:#f6f8fb;--white:#fff;--green:#23835b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(120deg,var(--navy),#245b8e);color:white;padding:22px max(18px,calc((100% - 1050px)/2));}
+header h1{margin:0;font-size:1.7rem}header p{margin:4px 0 0;color:#dceaf8}
+main{max-width:1050px;margin:22px auto;padding:0 16px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+nav button,.btn{border:0;border-radius:12px;padding:10px 15px;font:inherit;font-weight:650;cursor:pointer}
+nav button{background:#e5ebf3;color:var(--navy)}nav button.active{background:var(--navy);color:white}
+.panel{display:none}.panel.active{display:block}
+.card{background:white;border:1px solid #e2e8f0;border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 4px 15px #1b365508}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+h2,h3{color:var(--navy);margin-top:0}h2{margin-bottom:8px}h3{margin-bottom:7px}
+small,.muted{color:var(--muted)}label{font-weight:650;display:block;margin:8px 0 4px}
+input,textarea,select{font:inherit;border:1px solid #cbd5e1;border-radius:10px;padding:10px;background:white;max-width:100%}
+input,textarea{width:100%}textarea{min-height:95px}
+.btn.primary{background:var(--navy);color:white}.btn.secondary{background:var(--sky);color:var(--navy)}.btn.gold{background:var(--gold);color:#382b0b}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.bigspanish{font-size:1.65rem;font-weight:750;color:var(--navy)}.translation{font-size:1.05rem}
+progress{width:100%;height:12px;accent-color:var(--green)}
+.pill{display:inline-block;background:var(--sky);color:var(--navy);padding:4px 9px;border-radius:99px;font-size:.83rem;font-weight:700}
+.phrase{padding:12px 0;border-bottom:1px solid #edf0f4}.phrase:last-child{border:0}
+kbd{background:#eef2f7;border:1px solid #d4dce6;border-radius:5px;padding:2px 5px}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:.85rem}
+@media(min-width:760px){.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
+</style>
+</head>
+<body>
+<header><h1>¡Vamos! Spanish</h1><p>A beginner-friendly practice space for everyday conversation and travel.</p></header>
+<main>
+<div class="row between card">
+ <div><strong>Your learning progress</strong><div class="muted" id="progressText">0 of 12 lessons completed</div></div>
+ <div style="min-width:160px;flex:1;max-width:400px"><progress id="overallProgress" value="0" max="12"></progress></div>
+ <div class="row"><label for="rate" style="margin:0">Spanish audio speed</label><select id="rate" aria-label="Spanish audio speed"><option value=".5">0.5× slow</option><option value=".7" selected>0.7× slower</option><option value=".85">0.85×</option><option value="1">1× normal</option></select></div>
+</div>
+<nav aria-label="App sections">
+<button class="active" data-tab="learn">Learn</button><button data-tab="translate">Translate</button><button data-tab="speak">Speak</button><button data-tab="stories">Stories</button><button data-tab="review">Review</button>
+</nav>
+<section id="learn" class="panel active">
+<div class="two">
+<div class="card">
+<div class="row between"><span class="pill" id="lessonWeek">Week 1 · Beginner</span><span id="lessonStatus" class="muted">In progress</span></div>
+<h2 id="lessonTitle">Greetings & introductions</h2><p id="lessonGoal">Say hello, introduce yourself, and ask someone's name.</p>
+<div class="row"><button class="btn secondary" id="prevLesson">← Previous</button><button class="btn secondary" id="nextLesson">Next lesson →</button><button class="btn primary" id="completeLesson">Mark complete ✓</button></div>
+<p class="muted">Lesson progress is saved on this device.</p>
+</div>
+<div class="card"><h3>Practice phrases</h3><div id="lessonPhrases"></div></div>
+</div>
+</section>
+<section id="translate" class="panel">
+<div class="card"><h2>Quick translator</h2><p class="muted">Starter phrasebook translator (English ↔ Spanish). Try common travel phrases or vocabulary.</p>
+<label for="translationInput">Type a word or phrase</label><input id="translationInput" placeholder="e.g. Where is the bathroom?">
+<div class="row" style="margin:10px 0"><button class="btn primary" id="translateBtn">Translate</button><button class="btn secondary" id="swapLang">Swap direction</button><span class="pill" id="direction">English → Spanish</span></div>
+<div class="card" style="background:#f8fbff;margin-bottom:0"><div id="translationResult" class="bigspanish">¡Hola! = Hello!</div><button class="btn secondary" id="speakTranslation">🔊 Listen</button><button class="btn secondary" id="saveTranslation">＋ Save to Review</button></div>
+<div style="margin-top:12px"><strong>Spanish keyboard</strong><div class="row" id="keyboard"></div><small>Tap a character to insert it into the text field.</small></div>
+</div>
+</section>
+<section id="speak" class="panel">
+<div class="two"><div class="card"><h2>Speaking practice</h2><p>Speak a response in Spanish. The app waits until you finish, then shows the recognized words.</p>
+<label for="scenario">Practice scenario</label><select id="scenario"><option>Introduce yourself</option><option>Order at a café</option><option>Ask for directions</option><option>Hotel check-in</option></select>
+<p class="bigspanish" id="promptSpanish">Hola, ¿cómo te llamas?</p><p id="promptEnglish">Hello, what's your name?</p><button class="btn secondary" id="hearPrompt">🔊 Hear prompt slowly</button>
+<div class="row" style="margin-top:12px"><button class="btn primary" id="startRecognition">🎙 Start speaking</button><button class="btn secondary" id="stopRecognition" disabled>Finish</button></div><p id="speechStatus" class="muted" aria-live="polite">Microphone support depends on your browser. Allow microphone access when prompted.</p></div>
+<div class="card"><h3>Your response</h3><div id="recognized" class="translation">Your recognized speech will appear here.</div><button class="btn secondary" id="repeatResponse">🔊 Listen to my response</button><p id="feedback" class="muted"></p></div></div>
+</section>
+<section id="stories" class="panel">
+<div class="card"><h2>Mini stories</h2><p class="muted">Tap a highlighted vocabulary word to see its meaning and save it for review.</p>
+<div class="row"><button class="btn secondary" id="storyPrev">← Story</button><span class="pill" id="storyCount">Story 1 of 3</span><button class="btn secondary" id="storyNext">Next story →</button></div>
+<h3 id="storyTitle" style="margin-top:14px"></h3><p id="storyText"></p><div id="storyMeaning" class="card" style="background:#f8fbff;display:none"></div></div>
+</section>
+<section id="review" class="panel">
+<div class="card"><div class="row between"><div><h2>Vocabulary review</h2><p class="muted">Saved words and phrases stay in this browser.</p></div><button class="btn secondary" id="clearReview">Clear saved items</button></div><div id="reviewItems"></div></div>
+</section>
+</main><footer>¡Vamos! Spanish · Prototype · Progress is stored locally in this browser.</footer>
+<script>
+const lessons=[
+["Greetings & introductions","Say hello, introduce yourself, and ask someone's name.",[["Hola","Hello"],["Buenos días","Good morning"],["Me llamo…","My name is…"],["¿Cómo te llamas?","What's your name?"],["Mucho gusto","Nice to meet you"]]],
+["Polite expressions","Use simple polite expressions.",[["Por favor","Please"],["Gracias","Thank you"],["De nada","You're welcome"],["Perdón","Excuse me / Sorry"],["Lo siento","I'm sorry"]]],
+["Numbers & prices","Count and ask how much something costs.",[["Uno, dos, tres","One, two, three"],["¿Cuánto cuesta?","How much does it cost?"],["Es barato","It's cheap"],["Es caro","It's expensive"]]],
+["Café & restaurant","Order food and drinks.",[["Quiero un café","I want a coffee"],["Agua, por favor","Water, please"],["La cuenta, por favor","The bill, please"],["¿Qué recomienda?","What do you recommend?"]]],
+["Directions","Ask where places are.",[["¿Dónde está…?","Where is…?"],["A la derecha","To the right"],["A la izquierda","To the left"],["Todo recto","Straight ahead"]]],
+["Hotel check-in","Check into a hotel.",[["Tengo una reserva","I have a reservation"],["Una habitación","A room"],["¿A qué hora?","At what time?"],["La llave","The key"]]],
+["Shopping","Make simple purchases.",[["Quisiera esto","I would like this"],["¿Tiene…?","Do you have…?"],["¿Acepta tarjeta?","Do you accept cards?"],["Está bien","That's fine"]]],
+["Transportation","Use basic travel transportation phrases.",[["Un billete","A ticket"],["¿Dónde está la estación?","Where is the station?"],["Voy al aeropuerto","I'm going to the airport"]]],
+["Daily routine","Describe a typical day.",[["Me despierto","I wake up"],["Trabajo","I work"],["Como","I eat / I have lunch"],["Por la noche","At night"]]],
+["Preferences","Talk about likes and dislikes.",[["Me gusta","I like"],["No me gusta","I don't like"],["Prefiero","I prefer"],["Porque","Because"]]],
+["Past & plans","Share simple past experiences and plans.",[["Ayer","Yesterday"],["Mañana","Tomorrow"],["Fui","I went"],["Voy a…","I'm going to…"]]],
+["Travel conversation review","Combine useful travel phrases.",[["¿Puede repetir?","Can you repeat?"],["Más despacio, por favor","More slowly, please"],["No entiendo","I don't understand"],["Muchas gracias","Thank you very much"]]]
+];
+const stories=[
+{title:"En el café (At the café)",text:"Ana entra en un café. Ella pide un café y agua. El camarero dice: «¡Claro!» Ana paga y dice: «Muchas gracias.»",words:{entra:"enters",café:"café",pide:"orders",agua:"water",camarero:"waiter",paga:"pays"}},
+{title:"En el hotel (At the hotel)",text:"Luis llega al hotel. Tiene una reserva. La recepcionista le da la llave. Luis está feliz.",words:{llega:"arrives",hotel:"hotel",reserva:"reservation",recepcionista:"receptionist",llave:"key",feliz:"happy"}},
+{title:"Un paseo (A walk)",text:"María camina por la ciudad. Ve un parque y una tienda. Pregunta: «¿Dónde está la estación?»",words:{camina:"walks",ciudad:"city",parque:"park",tienda:"shop",pregunta:"asks",estación:"station"}}
+];
+const dict={"hello":"hola","hi":"hola","good morning":"buenos días","thank you":"gracias","please":"por favor","where is the bathroom":"¿dónde está el baño?","where is the station":"¿dónde está la estación?","how much does it cost":"¿cuánto cuesta?","i don't understand":"no entiendo","more slowly please":"más despacio, por favor","my name is":"me llamo","water":"agua","coffee":"café","goodbye":"adiós","hola":"hello","gracias":"thank you","por favor":"please","agua":"water","café":"coffee","adiós":"goodbye","no entiendo":"i don't understand","¿cuánto cuesta?":"how much does it cost","¿dónde está el baño?":"where is the bathroom","¿dónde está la estación?":"where is the station","más despacio, por favor":"more slowly, please"};
+let state={lesson:0,done:[],saved:[],story:0,dir:0,lastTranslation:"¡Hola!"};
+try{const stored=JSON.parse(localStorage.getItem("vamos-spanish-v1")||"{}");state={...state,...stored};}catch(e){}
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem("vamos-spanish-v1",JSON.stringify(state));}
+function speak(text){if(!("speechSynthesis"in window)){alert("Speech synthesis is not available in this browser.");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="es-ES";u.rate=parseFloat($("rate").value);speechSynthesis.speak(u);}
+function renderLesson(){let i=state.lesson,l=lessons[i];$("lessonWeek").textContent=`Week ${i+1} · Beginner`;$("lessonTitle").textContent=l[0];$("lessonGoal").textContent=l[1];$("lessonStatus").textContent=state.done.includes(i)?"Completed ✓":"In progress";$("prevLesson").disabled=i===0;$("nextLesson").disabled=i===lessons.length-1;$("completeLesson").textContent=state.done.includes(i)?"Completed ✓":"Mark complete ✓";$("lessonPhrases").innerHTML=l[2].map(p=>`<div class="phrase"><div class="row between"><strong class="bigspanish" style="font-size:1.15rem">${esc(p[0])}</strong><button class="btn secondary" data-audio="${esc(p[0])}">🔊</button></div><div>${esc(p[1])}</div><button class="btn secondary" data-save="${esc(p[0])}" data-meaning="${esc(p[1])}">＋ Save</button></div>`).join("");document.querySelectorAll("[data-audio]").forEach(b=>b.onclick=()=>speak(b.dataset.audio));document.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>save(b.dataset.save,b.dataset.meaning));renderProgress();}
+function renderProgress(){let n=state.done.length;$("progressText").textContent=`${n} of 12 lessons completed`;$("overallProgress").value=n;}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function save(es,en){if(!state.saved.some(x=>x.es.toLowerCase()===es.toLowerCase()))state.saved.push({es,en});persist();renderReview();}
+function renderReview(){$("reviewItems").innerHTML=state.saved.length?state.saved.map((x,i)=>`<div class="phrase row between"><div><strong class="bigspanish" style="font-size:1.15rem">${esc(x.es)}</strong><div>${esc(x.en)}</div></div><div class="row"><button class="btn secondary" data-rplay="${i}">🔊</button><button class="btn secondary" data-rdel="${i}">Remove</button></div></div>`).join(""):"<p>No saved vocabulary yet. Save words from Learn, Translate, or Stories.</p>";document.querySelectorAll("[data-rplay]").forEach(b=>b.onclick=()=>speak(state.saved[+b.dataset.rplay].es));document.querySelectorAll("[data-rdel]").forEach(b=>b.onclick=()=>{state.saved.splice(+b.dataset.rdel,1);persist();renderReview();});}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));if(b.dataset.tab==="review")renderReview();});
+$("prevLesson").onclick=()=>{state.lesson--;persist();renderLesson();};$("nextLesson").onclick=()=>{state.lesson++;persist();renderLesson();};$("completeLesson").onclick=()=>{if(!state.done.includes(state.lesson))state.done.push(state.lesson);persist();renderLesson();};
+function translate(){let v=$("translationInput").value.trim().toLowerCase();let result=dict[v];if(!result){result=state.dir===0?`No starter translation found for “${v}”. Try a common travel phrase.`:`No starter translation found for “${v}”. Try a common travel phrase.`;}else if(state.dir===1){result=result.charAt(0).toUpperCase()+result.slice(1);}state.lastTranslation=result;$("translationResult").textContent=result;}
+$("translateBtn").onclick=translate;$("swapLang").onclick=()=>{state.dir=1-state.dir;$("direction").textContent=state.dir?"Spanish → English":"English → Spanish";translate();};
+$("speakTranslation").onclick=()=>speak(state.lastTranslation);$("saveTranslation").onclick=()=>save($("translationInput").value.trim(),state.lastTranslation);
+"áéíóúüñ¿¡".split("").forEach(ch=>{let b=document.createElement("button");b.className="btn secondary";b.textContent=ch;b.onclick=()=>{let inp=$("translationInput"),p=inp.selectionStart;inp.value=inp.value.slice(0,p)+ch+inp.value.slice(inp.selectionEnd);inp.focus();inp.setSelectionRange(p+1,p+1);};$("keyboard").appendChild(b);});
+const prompts=[["Hola, ¿cómo te llamas?","Hello, what's your name?"],["¿Qué desea tomar?","What would you like to drink?"],["¿Dónde está la estación?","Where is the station?"],["¿Tiene una reserva?","Do you have a reservation?"]];
+function setPrompt(){$("promptSpanish").textContent=prompts[$("scenario").selectedIndex][0];$("promptEnglish").textContent=prompts[$("scenario").selectedIndex][1];}
+$("scenario").onchange=setPrompt;$("hearPrompt").onclick=()=>speak($("promptSpanish").textContent);$("repeatResponse").onclick=()=>speak($("recognized").textContent);
+let recognition=null;
+const SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SpeechRec){recognition=new SpeechRec();recognition.lang="es-ES";recognition.interimResults=true;recognition.continuous=true;recognition.onresult=e=>{let final="",interim="";for(let j=e.resultIndex;j<e.results.length;j++){if(e.results[j].isFinal){final+=e.results[j][0].transcript;}else{interim+=e.results[j][0].transcript;}}$("recognized").textContent=(final+" "+interim).trim();};recognition.onerror=e=>$("speechStatus").textContent="Speech recognition issue: "+e.error;recognition.onend=()=>{$("startRecognition").disabled=false;$("stopRecognition").disabled=true;$("speechStatus").textContent="Finished listening. Review what was recognized above.";let spoken=$("recognized").textContent.toLowerCase();$("feedback").textContent=spoken&&spoken!=="your recognized speech will appear here."?"Good effort! Try listening to the prompt and repeating it once more.":"";};}
+$("startRecognition").onclick=()=>{if(!recognition){$("speechStatus").textContent="Speech recognition is not supported in this browser. Try Chrome or Edge.";return;} $("recognized").textContent="Listening…";$("feedback").textContent="";$("startRecognition").disabled=true;$("stopRecognition").disabled=false;$("speechStatus").textContent="Listening. Speak at your own pace, then press Finish.";try{recognition.start();}catch(e){$("speechStatus").textContent="Microphone may already be active.";}};$("stopRecognition").onclick=()=>{if(recognition)recognition.stop();};
+function renderStory(){let s=stories[state.story];$("storyCount").textContent=`Story ${state.story+1} of ${stories.length}`;$("storyTitle").textContent=s.title;let parts=s.text.split(/([¡¿«».,:;!?()\s]+)/);$("storyText").innerHTML=parts.map(w=>{let k=w.toLowerCase().replace(/[¡¿«».,:;!?()]/g,"");return s.words[k]?`<button class="btn secondary" style="padding:2px 5px;margin:1px" data-word="${esc(k)}">${esc(w)}</button>`:esc(w);}).join("");$("storyMeaning").style.display="none";document.querySelectorAll("[data-word]").forEach(b=>b.onclick=()=>{let word=b.dataset.word,meaning=s.words[word];$("storyMeaning").style.display="block";$("storyMeaning").innerHTML=`<strong>${esc(word)}</strong> = ${esc(meaning)} <button class="btn secondary" id="storySave">＋ Save</button> <button class="btn secondary" id="storyAudio">🔊</button>`;$("storySave").onclick=()=>save(word,meaning);$("storyAudio").onclick=()=>speak(word);});}
+$("storyPrev").onclick=()=>{state.story=(state.story+stories.length-1)%stories.length;renderStory();};$("storyNext").onclick=()=>{state.story=(state.story+1)%stories.length;renderStory();};$("clearReview").onclick=()=>{if(confirm("Remove all saved vocabulary?")){state.saved=[];persist();renderReview();}};
+renderLesson();renderReview();renderStory();
+</script>
+</body>
+</html>
